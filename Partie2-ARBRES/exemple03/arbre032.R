@@ -1,12 +1,12 @@
 # ============================================================
-# TP I - Fouille de donnees avec le langage R
-# Partie B - Arbre de classification : detection des cyberattaques
+# Data Mining with R Language
+# Part B - Classification tree: cyberattack detection
 # Objectif : classifier les flux reseau (Benign vs Attaques)
 # ============================================================
 
-# 1. Charger les bibliotheques necessaires
-# Ce script utilise uniquement rpart et rpart.plot comme packages externes.
-# caret est remplace par des fonctions de base R pour eviter ses nombreuses dependances.
+# 1. Load the required libraries
+# This script uses only rpart and rpart.plot as external packages.
+# caret is replaced with base R functions to avoid its many dependencies.
 
 bibliotheque_perso <- file.path(path.expand("~"), "R", "library")
 if (!dir.exists(bibliotheque_perso)) {
@@ -26,7 +26,7 @@ if (!requireNamespace("rpart.plot", quietly = TRUE)) {
 library(rpart)
 library(rpart.plot)
 
-# 2. Importer le fichier CSV
+# 2. Import the CSV file
 fichier_csv <- "data032.csv"
 if (!file.exists(fichier_csv)) {
   fichier_csv <- file.choose()
@@ -37,14 +37,14 @@ trafic <- read.csv(
   check.names = FALSE
 )
 
-cat("\n========== DESCRIPTION DU JEU DE DONNEES CYBERSECURITE ==========\n")
-cat("Dimensions initiales :", nrow(trafic), "lignes et", ncol(trafic), "colonnes\n")
-cat("\nPremieres observations :\n")
+cat("\n========== CYBERSECURITY DATASET DESCRIPTION ==========\n")
+cat("Initial dimensions:", nrow(trafic), "rows and", ncol(trafic), "columns\n")
+cat("\nFirst observations:\n")
 print(head(trafic))
 cat("\nStructure du jeu de donnees :\n")
 str(trafic)
 
-# 3. Selectionner et nettoyer les variables
+# 3. Select and clean the variables
 colonnes <- c(
   "Flow.Duration",
   "Total.Fwd.Packets",
@@ -55,7 +55,7 @@ colonnes <- c(
 
 if (!all(colonnes %in% names(trafic))) {
   stop(paste(
-    "Le CSV doit contenir les colonnes :",
+    "The CSV must contain the columns:",
     paste(colonnes, collapse = ", ")
   ))
 }
@@ -67,7 +67,7 @@ donnees$Total.Fwd.Packets <- suppressWarnings(as.numeric(donnees$Total.Fwd.Packe
 donnees$Flow.Bytes.s <- suppressWarnings(as.numeric(donnees$Flow.Bytes.s))
 donnees$Packet.Length.Mean <- suppressWarnings(as.numeric(donnees$Packet.Length.Mean))
 
-# Remplacer les valeurs infinies par NA, puis supprimer les lignes incompletes
+# Replace infinite values with NA, then remove incomplete rows
 variables_numeriques <- c(
   "Flow.Duration",
   "Total.Fwd.Packets",
@@ -81,25 +81,25 @@ donnees <- na.omit(donnees)
 donnees$Label <- droplevels(donnees$Label)
 
 if (nrow(donnees) < 2) {
-  stop("Pas assez de lignes valides apres le nettoyage.")
+  stop("Not enough valid rows after cleaning.")
 }
 if (nlevels(donnees$Label) < 2) {
   stop("La colonne Label doit contenir au moins deux classes apres nettoyage.")
 }
 
-cat("\nDimensions apres nettoyage :", nrow(donnees), "lignes et", ncol(donnees), "colonnes\n")
-cat("Classes detectees :", paste(levels(donnees$Label), collapse = ", "), "\n")
+cat("\nDimensions after cleaning:", nrow(donnees), "rows and", ncol(donnees), "columns\n")
+cat("Detected classes:", paste(levels(donnees$Label), collapse = ", "), "\n")
 
-# 4. Diviser les donnees en apprentissage (80 %) et test (20 %)
-# Echantillonnage separe par classe, sans utiliser caret.
+# 4. Split the data into training (80%) and test (20%) sets
+# Sample each class separately without using caret.
 set.seed(123)
 
 indices_par_classe <- split(seq_len(nrow(donnees)), donnees$Label)
 indices_train <- unlist(
   lapply(indices_par_classe, function(indices) {
     n_train <- floor(0.80 * length(indices))
-    # Pour une classe contenant au moins deux lignes, garder si possible
-    # au moins une observation dans chaque ensemble.
+    # For a class with at least two rows, keep
+    # at least one observation in each set when possible.
     if (length(indices) >= 2) {
       n_train <- max(1, min(n_train, length(indices) - 1))
     } else {
@@ -114,13 +114,13 @@ train <- donnees[indices_train, , drop = FALSE]
 test <- donnees[-indices_train, , drop = FALSE]
 
 if (nrow(test) == 0) {
-  stop("Aucune observation dans le jeu de test. Ajoutez des donnees.")
+  stop("No observations in the test set. Add data.")
 }
 
-cat("\nNombre d'observations d'apprentissage :", nrow(train), "\n")
+cat("\nTraining observations:", nrow(train), "\n")
 cat("Nombre d'observations de test :", nrow(test), "\n")
 
-# 5. Entrainement de l'arbre de classification
+# 5. Train the classification tree
 arbre_cyber <- rpart(
   Label ~ Flow.Duration + Total.Fwd.Packets + Flow.Bytes.s + Packet.Length.Mean,
   data = train,
@@ -128,37 +128,37 @@ arbre_cyber <- rpart(
   control = rpart.control(cp = 0.01, minsplit = 4, maxdepth = 4)
 )
 
-# 6. Representation textuelle
-cat("\n========== REPRESENTATION TEXTUELLE DE L'ARBRE ==========\n")
+# 6. Text representation
+cat("\n========== TEXT REPRESENTATION OF THE TREE ==========\n")
 sortie_arbre <- capture.output(print(arbre_cyber))
 sortie_complexite <- capture.output(printcp(arbre_cyber))
 cat(paste(sortie_arbre, collapse = "\n"), "\n")
-cat("\n========== PARAMETRES DE COMPLEXITE ==========\n")
+cat("\n========== COMPLEXITY PARAMETERS ==========\n")
 cat(paste(sortie_complexite, collapse = "\n"), "\n")
 
 texte_arbre <- c(
-  "ARBRE DE CLASSIFICATION - DETECTION DES CYBERATTAQUES (CICIDS2017)",
-  paste("Variables explicatives :", paste(variables_numeriques, collapse = ", ")),
-  paste("Variable cible : Label (", paste(levels(donnees$Label), collapse = ", "), ")"),
+  "CLASSIFICATION TREE - CYBERATTACK DETECTION (CICIDS2017)",
+  paste("Explanatory variables:", paste(variables_numeriques, collapse = ", ")),
+  paste("Target variable: Label (", paste(levels(donnees$Label), collapse = ", "), ")"),
   "",
-  "Representation de l'arbre :",
+  "Tree representation:",
   sortie_arbre,
   "",
-  "Table des parametres de complexite :",
+  "Complexity parameter table:",
   sortie_complexite
 )
 
-# 7. Representation graphique
-cat("\n========== REPRESENTATION GRAPHIQUE ==========\n")
+# 7. Graphical representation
+cat("\n========== GRAPHICAL REPRESENTATION ==========\n")
 rpart.plot(
   arbre_cyber,
   type = 4,
   extra = 104,
   fallen.leaves = TRUE,
-  main = "Arbre de classification - Detection d'intrusions IDS"
+  main = "Classification Tree - IDS Intrusion Detection"
 )
 
-# 8. Sauvegarder les representations
+# 8. Save the representations
 writeLines(texte_arbre, "arbre_cybersecurity_texte.txt", useBytes = TRUE)
 
 png(
@@ -172,23 +172,23 @@ rpart.plot(
   type = 4,
   extra = 104,
   fallen.leaves = TRUE,
-  main = "Arbre de classification - Detection d'intrusions IDS"
+  main = "Classification Tree - IDS Intrusion Detection"
 )
 dev.off()
 
-# 9. Evaluation sur le jeu de test
+# 9. Evaluate on the test set
 predictions <- predict(arbre_cyber, newdata = test, type = "class")
 predictions <- factor(predictions, levels = levels(donnees$Label))
 reels <- factor(test$Label, levels = levels(donnees$Label))
-matrice_confusion <- table(Predit = predictions, Reel = reels)
+matrice_confusion <- table(Predicted = predictions, Actual = reels)
 
-cat("\n========== MATRICE DE CONFUSION ==========\n")
+cat("\n========== CONFUSION MATRIX ==========\n")
 print(matrice_confusion)
 
-# Calcul des metriques par classe en base R
+# Calculate per-class metrics in base R
 classes <- levels(donnees$Label)
 metriques <- data.frame(
-  Classe = classes,
+  Class = classes,
   Precision = NA_real_,
   Recall = NA_real_,
   F1_Score = NA_real_,
@@ -215,7 +215,7 @@ for (i in seq_along(classes)) {
 
 accuracy <- sum(diag(matrice_confusion)) / sum(matrice_confusion)
 
-# Kappa de Cohen calcule sans caret
+# Calculate Cohen's kappa without caret
 total <- sum(matrice_confusion)
 accord_observe <- accuracy
 accord_attendu <- if (total > 0) {
@@ -233,15 +233,15 @@ precision_macro <- mean(metriques$Precision, na.rm = TRUE)
 recall_macro <- mean(metriques$Recall, na.rm = TRUE)
 f1_macro <- mean(metriques$F1_Score, na.rm = TRUE)
 
-cat("\n========== METRIQUES PAR CLASSE ==========\n")
+cat("\n========== PER-CLASS METRICS ==========\n")
 print(metriques)
-cat("\nAccuracy :", round(accuracy, 4), "\n")
-cat("Precision macro :", round(precision_macro, 4), "\n")
-cat("Recall macro :", round(recall_macro, 4), "\n")
-cat("F1-score macro :", round(f1_macro, 4), "\n")
-cat("Kappa de Cohen :", round(kappa, 4), "\n")
+cat("\nAccuracy:", round(accuracy, 4), "\n")
+cat("Macro precision:", round(precision_macro, 4), "\n")
+cat("Macro recall:", round(recall_macro, 4), "\n")
+cat("Macro F1 score:", round(f1_macro, 4), "\n")
+cat("Cohen's kappa:", round(kappa, 4), "\n")
 
-# 10. Exporter les predictions et les indicateurs
+# 10. Export predictions and metrics
 resultats <- data.frame(
   Flow_Duration = test$Flow.Duration,
   Total_Fwd_Packets = test$Total.Fwd.Packets,
@@ -258,9 +258,9 @@ write.csv(
 )
 
 indicateurs <- data.frame(
-  Jeu_de_donnees = "CICIDS2017_Cybersecurity",
-  Observations_apprentissage = nrow(train),
-  Observations_test = nrow(test),
+  Dataset = "CICIDS2017_Cybersecurity",
+  Training_observations = nrow(train),
+  Test_observations = nrow(test),
   Accuracy = round(accuracy, 4),
   Precision_macro = round(precision_macro, 4),
   Recall_macro = round(recall_macro, 4),
@@ -274,8 +274,8 @@ write.csv(
   fileEncoding = "UTF-8"
 )
 
-cat("\n========== FIN DU SCRIPT ==========\n")
-cat("Fichiers sauvegardes :\n")
+cat("\n========== END OF SCRIPT ==========\n")
+cat("Saved files:\n")
 cat("- arbre_cybersecurity.png\n")
 cat("- arbre_cybersecurity_texte.txt\n")
 cat("- predictions_cybersecurity.csv\n")
