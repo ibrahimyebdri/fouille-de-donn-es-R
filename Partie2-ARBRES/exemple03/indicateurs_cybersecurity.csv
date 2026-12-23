@@ -1,2 +1,2 @@
-"Dataset","Training_observations","Test_observations","Accuracy","Macro_precision","Macro_recall","Macro_F1_score","Kappa"
+"Dataset","Training_observations","Test_observations","Accuracy","Precision_macro","Recall_macro","F1_Score_macro","Kappa"
 "CICIDS2017_Cybersecurity",1997,503,0.8907,0.9304,0.6657,0.8315,0.818
