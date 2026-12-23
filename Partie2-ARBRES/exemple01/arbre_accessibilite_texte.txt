@@ -1,9 +1,9 @@
-ARBRE DE REGRESSION - ACCESSIBILITE ECONOMIQUE DU LOGEMENT
-Jeu de donnees : accessibilit-economica-26-paesi-1975-2025.csv
-Variable cible : affordability_proxy
-Variables explicatives : country et year
+REGRESSION TREE - HOUSING AFFORDABILITY
+Dataset: accessibilit-economica-26-paesi-1975-2025.csv
+Target variable: affordability_proxy
+Explanatory variables: country et year
 
-Representation textuelle :
+Text representation:
 n= 1326 
 
 node), split, n, deviance, yval
@@ -29,7 +29,7 @@ node), split, n, deviance, yval
      6) year>=1991.5 34   49857.57 141.23290 *
      7) year< 1991.5 17  146845.90 491.40290 *
 
-Table des parametres de complexite :
+Complexity parameter table:
 
 Regression tree:
 rpart(formula = affordability_proxy ~ country + year, data = donnees, 
