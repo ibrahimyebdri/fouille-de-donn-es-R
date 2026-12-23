@@ -1,8 +1,8 @@
-ARBRE DE CLASSIFICATION - DETECTION DES CYBERATTAQUES (CICIDS2017)
-Variables explicatives : Flow.Duration, Total.Fwd.Packets, Flow.Bytes.s, Packet.Length.Mean
-Variable cible : Label ( Benign, Bot, DDoS, DoS Hulk, PortScan, Web Attack )
+CLASSIFICATION TREE - CYBERATTACK DETECTION (CICIDS2017)
+Explanatory variables: Flow.Duration, Total.Fwd.Packets, Flow.Bytes.s, Packet.Length.Mean
+Target variable: Label ( Benign, Bot, DDoS, DoS Hulk, PortScan, Web Attack )
 
-Representation de l'arbre :
+Tree representation:
 n= 1997 
 
 node), split, n, loss, yval, (yprob)
@@ -22,7 +22,7 @@ node), split, n, loss, yval, (yprob)
       14) Flow.Duration>=1158648 16   0 Benign (1 0 0 0 0 0) *
       15) Flow.Duration< 1158648 99  10 DoS Hulk (0.01 0 0.091 0.9 0 0) *
 
-Table des parametres de complexite :
+Complexity parameter table:
 
 Classification tree:
 rpart(formula = Label ~ Flow.Duration + Total.Fwd.Packets + Flow.Bytes.s + 
