@@ -272,8 +272,8 @@ print(metriques, row.names = FALSE)
 
 cat("\n========== OVERALL METRICS ==========\n")
 cat(sprintf("Accuracy          : %.4f (%.2f%%)\n", accuracy, 100 * accuracy))
-cat(sprintf("Precision macro   : %.4f\n", precision_macro))
-cat(sprintf("Recall macro      : %.4f\n", recall_macro))
+cat(sprintf("Macro precision   : %.4f\n", precision_macro))
+cat(sprintf("Macro recall      : %.4f\n", recall_macro))
 cat(sprintf("F1-score macro    : %.4f\n", f1_macro))
 cat(sprintf("Cohen's kappa    : %.4f\n", kappa))
 
