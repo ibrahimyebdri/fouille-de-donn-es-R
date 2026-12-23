@@ -1,11 +1,11 @@
 # ============================================================
-# TP I - Fouille de donnees avec le langage R
-# Partie B - Arbre de classification : jeu de donnees Dengue
-# Objectif : classifier la variable NoYes (0 ou 1)
-# Affichage textuel et graphique comme dans arbre012.R
+# Data Mining with R Language
+# Part B - Classification tree: Dengue dataset
+# Objective: classify the NoYes variable (0 or 1)
+# Text and graphical output, as in arbre012.R
 # ============================================================
 
-# 1. Charger les packages necessaires dans une bibliotheque personnelle
+# 1. Load required packages into a user library
 bibliotheque_perso <- file.path(path.expand("~"), "R", "library")
 if (!dir.exists(bibliotheque_perso)) {
   dir.create(bibliotheque_perso, recursive = TRUE, showWarnings = FALSE)
@@ -24,7 +24,7 @@ if (!requireNamespace("rpart.plot", quietly = TRUE)) {
 library(rpart)
 library(rpart.plot)
 
-# 2. Importer le fichier CSV
+# 2. Import the CSV file
 fichier_csv <- "data022.csv"
 if (!file.exists(fichier_csv)) {
   fichier_csv <- file.choose()
@@ -36,19 +36,19 @@ donnees_brutes <- read.csv(
   check.names = FALSE
 )
 
-# 3. Explorer rapidement les donnees
-cat("\n========== DESCRIPTION DU JEU DE DONNEES DENGUE ==========\n")
-cat("Fichier charge :", fichier_csv, "\n")
-cat("Dimensions initiales :", nrow(donnees_brutes), "lignes et",
-    ncol(donnees_brutes), "colonnes\n")
-cat("\nPremieres observations :\n")
+# 3. Quickly explore the data
+cat("\n========== DENGUE DATASET DESCRIPTION ==========\n")
+cat("Loaded file:", fichier_csv, "\n")
+cat("Initial dimensions:", nrow(donnees_brutes), "rows and",
+    ncol(donnees_brutes), "columns\n")
+cat("\nFirst observations:\n")
 print(head(donnees_brutes))
-cat("\nStructure :\n")
+cat("\nStructure:\n")
 str(donnees_brutes)
-cat("\nValeurs manquantes avant nettoyage :\n")
+cat("\nMissing values before cleaning:\n")
 print(colSums(is.na(donnees_brutes)))
 
-# 4. Selectionner et preparer les variables
+# 4. Select and prepare the variables
 colonnes <- c(
   "humid", "humid90", "temp", "temp90",
   "h10pix", "h10pix90", "trees", "trees90",
@@ -57,45 +57,45 @@ colonnes <- c(
 
 if (!all(colonnes %in% names(donnees_brutes))) {
   stop(paste(
-    "Le CSV doit contenir les colonnes :",
+    "The CSV must contain the columns:",
     paste(colonnes, collapse = ", ")
   ))
 }
 
 donnees <- donnees_brutes[, colonnes, drop = FALSE]
 
-# Convertir les variables en numerique et traiter les valeurs non finies
+# Convert variables to numeric and handle non-finite values
 for (variable in colonnes) {
   donnees[[variable]] <- suppressWarnings(as.numeric(donnees[[variable]]))
   donnees[[variable]][!is.finite(donnees[[variable]])] <- NA
 }
 
-cat("\nValeurs manquantes dans les variables selectionnees :\n")
+cat("\nMissing values in selected variables:\n")
 print(colSums(is.na(donnees)))
 
 donnees <- na.omit(donnees)
 
 if (nrow(donnees) < 2) {
-  stop("Pas assez de lignes valides apres le nettoyage.")
+  stop("Not enough valid rows after cleaning.")
 }
 if (!all(donnees$NoYes %in% c(0, 1))) {
-  stop("La variable NoYes doit contenir uniquement les valeurs 0 et 1.")
+  stop("The NoYes variable must contain only the values 0 and 1.")
 }
 donnees$NoYes <- factor(donnees$NoYes, levels = c(0, 1))
 donnees$NoYes <- droplevels(donnees$NoYes)
 if (nlevels(donnees$NoYes) < 2) {
-  stop("La variable NoYes doit contenir les deux classes 0 et 1 apres nettoyage.")
+  stop("The NoYes variable must contain both classes, 0 and 1, after cleaning.")
 }
 
-cat("\nDimensions apres nettoyage :", nrow(donnees), "lignes et",
-    ncol(donnees), "colonnes\n")
-cat("Repartition de NoYes (0 / 1) :\n")
+cat("\nDimensions after cleaning:", nrow(donnees), "rows and",
+    ncol(donnees), "columns\n")
+cat("Distribution of NoYes (0 / 1):\n")
 print(table(donnees$NoYes))
-cat("\nResume statistique :\n")
+cat("\nStatistical summary:\n")
 print(summary(donnees))
 
-# 5. Diviser les donnees en apprentissage (80 %) et test (20 %)
-# Echantillonnage stratifie en base R : aucune dependance a caret.
+# 5. Split the data into training (80%) and test (20%) sets
+# Stratified sampling in base R: no caret dependency.
 set.seed(123)
 indices_par_classe <- split(seq_len(nrow(donnees)), donnees$NoYes)
 indices_train <- unlist(lapply(indices_par_classe, function(indices) {
@@ -109,18 +109,18 @@ indices_train <- unlist(lapply(indices_par_classe, function(indices) {
 train <- donnees[indices_train, , drop = FALSE]
 test <- donnees[-indices_train, , drop = FALSE]
 if (nrow(test) == 0) {
-  stop("Le jeu de test est vide.")
+  stop("The test set is empty.")
 }
 
-cat("\n========== DIVISION DES DONNEES ==========\n")
-cat("Observations d'apprentissage :", nrow(train), "\n")
-cat("Observations de test :", nrow(test), "\n")
-cat("Repartition des classes dans l'apprentissage :\n")
+cat("\n========== DATA SPLIT ==========\n")
+cat("Training observations:", nrow(train), "\n")
+cat("Test observations:", nrow(test), "\n")
+cat("Class distribution in the training set:\n")
 print(table(train$NoYes))
-cat("Repartition des classes dans le test :\n")
+cat("Class distribution in the test set:\n")
 print(table(test$NoYes))
 
-# 6. Construire l'arbre de classification
+# 6. Build the classification tree
 arbre_dengue <- rpart(
   NoYes ~ ., 
   data = train,
@@ -132,36 +132,36 @@ arbre_dengue <- rpart(
   )
 )
 
-# 7. Afficher la representation textuelle dans la console, comme arbre012.R
-cat("\n========== REPRESENTATION TEXTUELLE DE L'ARBRE ==========\n")
+# 7. Display the text representation in the console, as in arbre012.R
+cat("\n========== TEXT REPRESENTATION OF THE TREE ==========\n")
 sortie_arbre <- capture.output(print(arbre_dengue))
 cat(paste(sortie_arbre, collapse = "\n"), "\n")
 
-cat("\n========== TABLE DES PARAMETRES DE COMPLEXITE ==========\n")
+cat("\n========== COMPLEXITY PARAMETER TABLE ==========\n")
 sortie_complexite <- capture.output(printcp(arbre_dengue))
 cat(paste(sortie_complexite, collapse = "\n"), "\n")
 
 texte_arbre <- c(
-  "ARBRE DE CLASSIFICATION - JEU DE DONNEES DENGUE",
-  "Variable cible : NoYes (classes 0 et 1)",
-  paste("Variables explicatives :", paste(setdiff(colonnes, "NoYes"), collapse = ", ")),
+  "CLASSIFICATION TREE - DENGUE DATASET",
+  "Target variable: NoYes (classes 0 and 1)",
+  paste("Explanatory variables:", paste(setdiff(colonnes, "NoYes"), collapse = ", ")),
   "",
-  "Representation textuelle :",
+  "Text representation:",
   sortie_arbre,
   "",
-  "Table des parametres de complexite :",
+  "Complexity parameter table:",
   sortie_complexite
 )
 
-# 8. Fonction de dessin de l'arbre
-# Elle est reutilisee pour afficher l'arbre et enregistrer une image PNG.
+# 8. Function to plot the tree
+# It is reused to display the tree and save a PNG image.
 dessiner_arbre <- function() {
   rpart.plot(
     arbre_dengue,
     type = 2,
     fallen.leaves = TRUE,
     digits = 2,
-    main = "Arbre de classification - Jeu de donnees Dengue",
+    main = "Classification Tree - Dengue Dataset",
     extra = 104,
     cex = 0.75,
     tweak = 0.95,
@@ -169,9 +169,9 @@ dessiner_arbre <- function() {
   )
 }
 
-cat("\n========== REPRESENTATION GRAPHIQUE ==========\n")
+cat("\n========== GRAPHICAL REPRESENTATION ==========\n")
 
-# Ouvrir une fenetre graphique plus grande en mode interactif, comme arbre012.R
+# Open a larger plotting window in interactive mode, as in arbre012.R
 if (interactive()) {
   try(grDevices::dev.new(width = 14, height = 9, pointsize = 10),
       silent = TRUE)
@@ -179,18 +179,18 @@ if (interactive()) {
 
 dessiner_arbre()
 
-# IMPORTANT : laisser le graphique visible avant de continuer.
-# Dans la console R interactive, appuyer sur Entree apres avoir examine l'arbre.
+# IMPORTANT: leave the plot visible before continuing.
+# In the interactive R console, press Enter after reviewing the tree.
 if (interactive()) {
   invisible(readline(
     prompt = paste0(
-      "\nExaminez la representation textuelle dans le terminal et le graphique. ",
-      "Appuyez sur Entree pour enregistrer les fichiers et afficher l'evaluation.\n"
+      "\nReview the text representation in the terminal and the plot. ",
+      "Press Enter to save the files and display the evaluation.\n"
     )
   ))
 }
 
-# 9. Enregistrer les representations apres leur affichage
+# 9. Save the representations after displaying them
 writeLines(
   texte_arbre,
   "arbre_dengue_texte.txt",
@@ -207,24 +207,24 @@ png(
 dessiner_arbre()
 dev.off()
 
-cat("\nRepresentations enregistrees :\n")
-cat("- arbre_dengue_texte.txt : representation textuelle\n")
-cat("- arbre_dengue.png : representation graphique haute resolution\n")
+cat("\nSaved representations:\n")
+cat("- arbre_dengue_texte.txt: text representation\n")
+cat("- arbre_dengue.png: high-resolution graphical representation\n")
 
-# 10. Effectuer les predictions sur le jeu de test
+# 10. Make predictions on the test set
 predictions <- predict(arbre_dengue, newdata = test, type = "class")
 predictions <- factor(predictions, levels = levels(donnees$NoYes))
 reels <- factor(test$NoYes, levels = levels(donnees$NoYes))
 
-# 11. Afficher la matrice de confusion dans le terminal
-matrice_confusion <- table(Predit = predictions, Reel = reels)
-cat("\n========== MATRICE DE CONFUSION ==========\n")
+# 11. Display the confusion matrix in the terminal
+matrice_confusion <- table(Predicted = predictions, Actual = reels)
+cat("\n========== CONFUSION MATRIX ==========\n")
 print(matrice_confusion)
 
-# 12. Calculer les metriques par classe en base R
+# 12. Calculate per-class metrics in base R
 classes <- levels(donnees$NoYes)
 metriques <- data.frame(
-  Classe = classes,
+  Class = classes,
   Precision = NA_real_,
   Recall = NA_real_,
   F1_Score = NA_real_,
@@ -267,17 +267,17 @@ recall_macro <- if (all(is.na(metriques$Recall))) NA_real_ else
 f1_macro <- if (all(is.na(metriques$F1_Score))) NA_real_ else
   mean(metriques$F1_Score, na.rm = TRUE)
 
-cat("\n========== METRIQUES PAR CLASSE ==========\n")
+cat("\n========== PER-CLASS METRICS ==========\n")
 print(metriques, row.names = FALSE)
 
-cat("\n========== INDICATEURS GLOBAUX ==========\n")
+cat("\n========== OVERALL METRICS ==========\n")
 cat(sprintf("Accuracy          : %.4f (%.2f%%)\n", accuracy, 100 * accuracy))
 cat(sprintf("Precision macro   : %.4f\n", precision_macro))
 cat(sprintf("Recall macro      : %.4f\n", recall_macro))
 cat(sprintf("F1-score macro    : %.4f\n", f1_macro))
-cat(sprintf("Kappa de Cohen    : %.4f\n", kappa))
+cat(sprintf("Cohen's kappa    : %.4f\n", kappa))
 
-# 13. Exporter les predictions et les indicateurs
+# 13. Export predictions and metrics
 resultats <- data.frame(
   NoYes_Reel = reels,
   NoYes_Predit = predictions
@@ -290,9 +290,9 @@ write.csv(
 )
 
 indicateurs <- data.frame(
-  Jeu_de_donnees = "Dengue",
-  Observations_apprentissage = nrow(train),
-  Observations_test = nrow(test),
+  Dataset = "Dengue",
+  Training_observations = nrow(train),
+  Test_observations = nrow(test),
   Accuracy = round(accuracy, 4),
   Precision_macro = round(precision_macro, 4),
   Recall_macro = round(recall_macro, 4),
@@ -306,8 +306,8 @@ write.csv(
   fileEncoding = "UTF-8"
 )
 
-cat("\n========== FIN DU PROGRAMME ==========\n")
-cat("Fichiers sauvegardes :\n")
+cat("\n========== END OF PROGRAM ==========\n")
+cat("Saved files:\n")
 cat("- arbre_dengue.png\n")
 cat("- arbre_dengue_texte.txt\n")
 cat("- predictions_dengue.csv\n")
