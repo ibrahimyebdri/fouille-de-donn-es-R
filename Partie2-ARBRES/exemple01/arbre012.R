@@ -1,17 +1,17 @@
 # ============================================================
 # Data Mining with R Language
 # Part B - Regression tree: housing affordability
-# Jeu : accessibilit-economica-alloggi-26-paesi-1975-2025.csv
+# Dataset: accessibilit-economica-alloggi-26-paesi-1975-2025.csv
 # 
 # Objective:
-# Representer textuellement et graphiquement un arbre qui estime
-# affordability_proxy selon le pays et l'annee.
+# Display a tree in text and graph form to estimate
+# affordability_proxy by country and year.
 # 
 # Note:
-# country et year sont utilises comme variables explicatives.
-# Les indices de prix et de revenu ne sont pas utilises comme
-# predicteurs afin d'eviter d'utiliser directement des composantes
-# qui peuvent entrer dans le calcul de affordability_proxy.
+# country and year are used as explanatory variables.
+# Price and income indices are not used as
+# predictors, to avoid directly using components
+# that may be part of the affordability_proxy calculation.
 # ============================================================
 
 # 1. Load required packages into a user library
@@ -77,9 +77,9 @@ cat("\nSummary of affordability_proxy:\n")
 print(summary(donnees$affordability_proxy))
 
 # 5. Build the regression tree
-# La cible est numerique, donc method = "anova".
-# cp = 0 evite d'appliquer un seuil de complexite pour arreter les divisions.
-# Il n'y a aucun appel explicite a prune() dans ce script.
+# The target is numeric, so method = "anova".
+# cp = 0 avoids applying a complexity threshold to stop splits.
+# This script does not explicitly call prune().
 arbre_accessibilite <- rpart(
   affordability_proxy ~ country + year,
   data = donnees,
@@ -103,8 +103,8 @@ cat(paste(sortie_complexite, collapse = "\n"), "\n")
 texte_arbre <- c(
   "REGRESSION TREE - HOUSING AFFORDABILITY",
   "Dataset: accessibilit-economica-26-paesi-1975-2025.csv",
-  "Variable cible : affordability_proxy",
-  "Variables explicatives : country et year",
+  "Target variable: affordability_proxy",
+  "Explanatory variables: country and year",
   "",
   "Text representation:",
   sortie_arbre,
