@@ -1,7 +1,7 @@
 # ============================================================
 # Data Mining with R Language
 # Part B - Classification tree: cyberattack detection
-# Objectif : classifier les flux reseau (Benign vs Attaques)
+# Objective: classify network traffic (benign vs. attacks)
 # ============================================================
 
 # 1. Load the required libraries
@@ -41,7 +41,7 @@ cat("\n========== CYBERSECURITY DATASET DESCRIPTION ==========\n")
 cat("Initial dimensions:", nrow(trafic), "rows and", ncol(trafic), "columns\n")
 cat("\nFirst observations:\n")
 print(head(trafic))
-cat("\nStructure du jeu de donnees :\n")
+cat("\nDataset structure:\n")
 str(trafic)
 
 # 3. Select and clean the variables
@@ -84,7 +84,7 @@ if (nrow(donnees) < 2) {
   stop("Not enough valid rows after cleaning.")
 }
 if (nlevels(donnees$Label) < 2) {
-  stop("La colonne Label doit contenir au moins deux classes apres nettoyage.")
+  stop("The Label column must contain at least two classes after cleaning.")
 }
 
 cat("\nDimensions after cleaning:", nrow(donnees), "rows and", ncol(donnees), "columns\n")
