@@ -1,54 +1,54 @@
-# TP1 — Fouille de données avec le langage R
+# Data Mining with R Language
 
-## Présentation
+## Overview
 
-Ce projet a été réalisé dans le cadre du TP de **Fouille de données avec le langage R** du Master Systèmes d'Information et Données (SID) à l'Université des Sciences et de la Technologie d'Oran — Mohamed Boudiaf (USTO-MB).
+This project was completed as part of the **Data Mining with R Language** course in the Master's program in Information Systems and Data (SID) at the University of Science and Technology of Oran – Mohamed Boudiaf (USTO-MB).
 
-L'objectif est de mettre en pratique les principales étapes d'une démarche de fouille de données : exploration, préparation, traitement des valeurs manquantes, construction de modèles, visualisation et interprétation des résultats.
+The goal is to put the main steps of a data mining workflow into practice: exploration, preparation, handling missing values, building models, visualization, and interpreting results.
 
-## Objectifs
+## Objectives
 
-- Découvrir les principales fonctionnalités du langage R pour la fouille de données.
-- Importer et explorer des jeux de données au format CSV.
-- Examiner les structures et les statistiques descriptives.
-- Détecter et traiter les valeurs manquantes.
-- Construire des arbres de régression et de classification.
-- Afficher les représentations graphiques et textuelles des arbres.
-- Évaluer et interpréter les résultats des modèles.
+- Explore the main features of R for data mining.
+- Import and explore datasets in CSV format.
+- Examine data structures and descriptive statistics.
+- Detect and handle missing values.
+- Build regression and classification trees.
+- Display graphical and text representations of trees.
+- Evaluate and interpret model results.
 
-## Contenu du projet
+## Project contents
 
-### 1. Analyse de la consommation électrique
+### 1. Electricity consumption analysis
 
-Un exemple simple étudie la consommation électrique journalière d'un établissement, par exemple une entreprise.
+A simple example examines an organization's daily electricity consumption, such as that of a company.
 
-Cette partie comprend :
-- l'importation et l'exploration des données ;
-- le calcul de statistiques descriptives ;
-- la création d'un histogramme de la consommation journalière ;
-- l'interprétation de la distribution des consommations.
+This section includes:
+- importing and exploring the data;
+- calculating descriptive statistics;
+- creating a histogram of daily consumption;
+- interpreting the consumption distribution.
 
-### 2. Accessibilité économique du logement
+### 2. Housing affordability
 
-Un arbre de régression est construit à partir d'un jeu de données couvrant 26 pays sur la période 1975–2025.
+A regression tree is built from a dataset covering 26 countries over the 1975–2025 period.
 
-**Variable cible :** `affordability_proxy`
+**Target variable:** `affordability_proxy`
 
-**Variables explicatives :** `country` et `year`
+**Explanatory variables:** `country` and `year`
 
-Le modèle permet d'examiner les différences de l'indice d'accessibilité selon les pays et les années. Le projet présente la représentation graphique de l'arbre, sa représentation textuelle et l'interprétation des règles de séparation.
+The model examines differences in the affordability index across countries and years. The project presents the tree graphically and as text, and interprets its split rules.
 
-### 3. Classification du jeu de données Dengue
+### 3. Dengue dataset classification
 
-Un arbre de classification binaire est utilisé pour prédire la variable cible `NoYes`, codée 0 ou 1.
+A binary classification tree predicts the target variable `NoYes`, coded as 0 or 1.
 
-Les variables explicatives comprennent notamment des mesures environnementales et des coordonnées géographiques.
+The explanatory variables include environmental measurements and geographic coordinates.
 
-Cette partie comprend le nettoyage des données, la séparation en ensembles d'apprentissage et de test, la construction de l'arbre, la matrice de confusion et les indicateurs de classification.
+This section covers data cleaning, splitting the data into training and test sets, building the tree, the confusion matrix, and classification metrics.
 
-### 4. Détection d'intrusions réseau — IDS
+### 4. Network intrusion detection — IDS
 
-Un arbre de classification est utilisé pour analyser des flux réseau et distinguer six catégories :
+A classification tree analyzes network traffic and distinguishes six categories:
 
 - Benign
 - Bot
@@ -57,85 +57,85 @@ Un arbre de classification est utilisé pour analyser des flux réseau et distin
 - PortScan
 - Web Attack
 
-L'analyse comprend la préparation des données, la construction de l'arbre, la représentation graphique et textuelle, ainsi que l'évaluation sur un jeu de test.
+The analysis covers data preparation, tree construction, graphical and text representations, and evaluation on a test set.
 
-Une attention particulière est portée au rappel par classe, afin d'identifier les catégories d'attaques que le modèle ne détecte pas correctement.
+Particular attention is paid to per-class recall to identify attack categories the model does not detect correctly.
 
-## Technologies et outils
+## Technologies and tools
 
-- **Langage :** R
-- **Modélisation :** `rpart`
-- **Visualisation des arbres :** `rpart.plot`
-- **Format des données :** CSV
-- **Environnement de travail :** Ubuntu et R
+- **Language:** R
+- **Modeling:** `rpart`
+- **Tree visualization:** `rpart.plot`
+- **Data format:** CSV
+- **Working environment:** Ubuntu and R
 
-## Exécution
+## Running the scripts
 
-1. Installer R sur son système.
-2. Installer les bibliothèques nécessaires :
+1. Install R on your system.
+2. Install the required packages:
 
    ```r
    install.packages("rpart")
    install.packages("rpart.plot")
    ```
 
-3. Télécharger ou cloner le dépôt GitHub.
-4. Placer chaque script R dans le même dossier que le fichier CSV correspondant.
-5. Ouvrir R dans le dossier du projet et exécuter le script souhaité.
+3. Download or clone the GitHub repository.
+4. Place each R script in the same directory as its corresponding CSV file.
+5. Open R in the project directory and run the desired script.
 
-   Exemple :
+   Example:
 
    ```r
    source("arbre_dengue.R")
    ```
 
-   Adapter le nom du script à l'exemple que l'on souhaite exécuter.
+   Replace the script name with the example you want to run.
 
-Certains scripts peuvent demander de sélectionner le fichier CSV lorsque celui-ci n'est pas trouvé dans le répertoire courant.
+Some scripts may prompt you to select a CSV file if it cannot be found in the current working directory.
 
-## Sources et références
+## Sources and references
 
-### Accessibilité économique du logement
+### Housing affordability
 
-Jeu de données : *Global Housing Affordibility Dashboard 1975–2025*.
+Dataset: *Global Housing Affordibility Dashboard 1975–2025*.
 
-Source :
+Source:
 https://github.com/imk24/Global-Housing-Affordibility-Dashboard-1975---2025-
 
 ### Dengue
 
-Les références associées au jeu utilisé comprennent le package R **DAAG** et la publication suivante :
+References associated with the dataset include the **DAAG** R package and the following publication:
 
 Hales, S., de Wet, N., Maindonald, J., & Woodward, A. (2002). *Potential effect of population and climate changes on global distribution of dengue fever: an empirical model*. The Lancet, 360(9336), 830–834.
 
-DOI : https://doi.org/10.1016/S0140-6736(02)09964-6
+DOI: https://doi.org/10.1016/S0140-6736(02)09964-6
 
-Package DAAG :
+DAAG package:
 https://CRAN.R-project.org/package=DAAG
 
-### Cybersécurité — CICIDS2017
+### Cybersecurity — CICIDS2017
 
-**Dataset Benchmark Source:** Canadian Institute for Cybersecurity, University of New Brunswick. *CICIDS2017 Dataset*.
+**Dataset benchmark source:** Canadian Institute for Cybersecurity, University of New Brunswick. *CICIDS2017 Dataset*.
 
-Source officielle :
+Official source:
 https://www.unb.ca/cic/datasets/ids-2017.html
 
-**Reference Paper / Benchmark:** Sharafaldin, A., Lashkari, A. H., & Ghorbani, A. A. (2018). *Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization*. 4th International Conference on Information Systems Security and Privacy (ICISSP).
+**Reference paper / benchmark:** Sharafaldin, A., Lashkari, A. H., & Ghorbani, A. A. (2018). *Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization*. 4th International Conference on Information Systems Security and Privacy (ICISSP).
 
-DOI : https://doi.org/10.5220/0006639801080116
+DOI: https://doi.org/10.5220/0006639801080116
 
-*Remarque : les fichiers CSV locaux utilisés dans les exercices sont ceux fournis pour le projet. Leur correspondance exacte avec les versions originales des sources doit être vérifiée séparément.*
+*Note: The local CSV files used in the exercises are the files provided for this project. Their exact correspondence with the original source versions should be verified separately.*
 
-## Auteurs
+## Authors
 
 - YEBDRI Ibrahim
 - BENAMAR Anis Chakib
 - Nacer Soufiane
 
-**Groupe 1**
+**Group 1**
 
-## Contexte académique
+## Academic context
 
-Université des Sciences et de la Technologie d'Oran — Mohamed Boudiaf (USTO-MB)  
-Master Systèmes d'Information et Données (SID)  
-Année universitaire 2026–2027
+University of Science and Technology of Oran – Mohamed Boudiaf (USTO-MB)  
+Master's program in Information Systems and Data (SID)  
+Academic year 2026–2027
