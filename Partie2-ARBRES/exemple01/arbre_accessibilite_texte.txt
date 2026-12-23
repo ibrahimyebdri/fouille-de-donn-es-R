@@ -1,7 +1,7 @@
 REGRESSION TREE - HOUSING AFFORDABILITY
 Dataset: accessibilit-economica-26-paesi-1975-2025.csv
 Target variable: affordability_proxy
-Explanatory variables: country et year
+Explanatory variables: country and year
 
 Text representation:
 n= 1326 
