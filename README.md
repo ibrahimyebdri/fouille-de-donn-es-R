@@ -128,14 +128,6 @@ DOI: https://doi.org/10.5220/0006639801080116
 
 
 
-## Authors
-
-- YEBDRI Ibrahim
-- BENAMAR Anis Chakib
-- Nacer Soufiane
-
-**Group 1**
-
 ## Academic context
 
 University of Science and Technology of Oran – Mohamed Boudiaf (USTO-MB)  
