@@ -126,13 +126,7 @@ DOI: https://doi.org/10.5220/0006639801080116
 
 *Note: The local CSV files used in the exercises are the files provided for this project. Their exact correspondence with the original source versions should be verified separately.*
 
-## Authors
 
-- YEBDRI Ibrahim
-- BENAMAR Anis Chakib
-- Nacer Soufiane
-
-**Group 1**
 
 ## Academic context
 
